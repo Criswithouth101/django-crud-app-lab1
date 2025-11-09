@@ -1,0 +1,13 @@
+{% extends 'plants/base.html' %}
+{% block content %}
+  <h2>Your Plants</h2>
+  {% if plants %}
+    <ul>
+      {% for plant in plants %}
+        <li><a href="{% url 'plants_detail' plant.pk %}">{{ plant.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No plants yet. <a href="{% url 'plants_create' %}">Add one</a>.</p>
+  {% endif %}
+{% endblock %}

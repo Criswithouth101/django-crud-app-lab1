@@ -1,0 +1,9 @@
+{% extends 'plants/base.html' %}
+{% block content %}
+  <h2>{% if form.instance.pk %}Edit Watering{% else %}Add Watering for {{ plant.name }}{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Save</button>
+  </form>
+{% endblock %}

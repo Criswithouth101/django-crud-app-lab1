@@ -1,0 +1,9 @@
+{% extends 'plants/base.html' %}
+{% block content %}
+  <h2>Delete watering {{ watering.date }} ({{ watering.amount_ml }} ml)?</h2>
+  <form method="post">
+    {% csrf_token %}
+    <button>Confirm delete</button>
+    <a href="{{ watering.plant.get_absolute_url }}">Cancel</a>
+  </form>
+{% endblock %}

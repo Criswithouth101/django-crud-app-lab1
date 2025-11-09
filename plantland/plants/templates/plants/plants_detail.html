@@ -1,0 +1,28 @@
+{% extends 'plants/base.html' %}
+{% block content %}
+  <h2>{{ plant.name }}</h2>
+  <p><strong>Species:</strong> {{ plant.species|default:"—" }}</p>
+  <p><strong>Last repotted:</strong> {{ plant.last_repotted|date:"Y-m-d"|default:"—" }}</p>
+  <p>{{ plant.description|linebreaks }}</p>
+
+  <p>
+    <a href="{% url 'plants_update' plant.pk %}">Edit</a> ·
+    <a href="{% url 'plants_delete' plant.pk %}">Delete</a>
+  </p>
+
+  <h3>Waterings</h3>
+  <p><a href="{% url 'watering_create' plant.pk %}">Add watering</a></p>
+  {% if plant.waterings.all %}
+    <ul>
+      {% for w in plant.waterings.all|dictsort:"-date" %}
+        <li>
+          {{ w.date }} – {{ w.amount_ml }} ml
+          [<a href="{% url 'watering_update' w.pk %}">edit</a> |
+           <a href="{% url 'watering_delete' w.pk %}">delete</a>]
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No waterings yet.</p>
+  {% endif %}
+{% endblock %}
