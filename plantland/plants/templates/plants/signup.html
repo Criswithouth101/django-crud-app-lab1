@@ -1,9 +1,43 @@
 {% extends 'plants/base.html' %}
 {% block content %}
-  <h2>Sign up</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button>Create account</button>
-  </form>
+  <div class="center">
+    <div class="card" style="max-width:520px; width:100%;">
+      <h2>Create your account</h2>
+      <p class="muted">Green thumbs united 🌱</p>
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- Username -->
+        <div>
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          {{ form.username }}
+        </div>
+
+        <!-- Password1 -->
+        <div>
+          <label for="{{ form.password1.id_for_label }}">Password</label>
+          {{ form.password1 }}
+        </div>
+
+        <!-- Password2 -->
+        <div>
+          <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+          {{ form.password2 }}
+        </div>
+
+        <div class="button-row">
+          <button type="submit">Sign up</button>
+        </div>
+      </form>
+
+      <div class="helper">
+        <span class="muted">Already have an account?</span>
+        <a href="{% url 'login' %}">Log in</a>
+      </div>
+    </div>
+  </div>
 {% endblock %}
